@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji vs Symbols</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Emoji vs Symbols</h1>
+
+<!-- Stage selection -->
+
+<div id="stageScreen">
+    <h2>Choose a Stage</h2>
+    <div id="stageList"></div>
+</div>
+
+<!-- Plant selection -->
+
+<div id="plantScreen" hidden>
+    <h2>Choose 4 Plants</h2>
+    <p>Choose exactly 4 plants for your match.</p>
+
+    <p>Selected: <span id="selectedCount" aria-live="polite">0</span>/4</p>
+
+    <div id="plantChoices"></div>
+
+    <button id="startButton" type="button" disabled>Start Match</button>
+    <button id="backButton" type="button">Back</button>
+</div>
+
+<!-- Game -->
+
+<div id="gameScreen" hidden>
+
+    <h2 id="stageTitle"></h2>
+
+    <p>Time: <span id="timer">150</span> seconds</p>
+    <p>Bitcoin: ₿<span id="bitcoin">20</span></p>
+    <p>Score: <span id="score">0</span></p>
+
+    <p id="message" aria-live="polite">Drag a plant onto the board.</p>
+
+    <div id="plantTray"></div>
+
+    <div id="board"></div>
+
+    <p>Plants are at the top. Zombies attack from below!</p>
+
+    <button id="exitButton" type="button">Back to Stages</button>
+
+</div>
+
+<!-- Win / Lose popup -->
+
+<div id="popup" hidden>
+    <div id="popupContent" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <h2 id="popupTitle"></h2>
+        <p id="popupMessage"></p>
+        <button id="popupButton" type="button">Continue</button>
+    </div>
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
