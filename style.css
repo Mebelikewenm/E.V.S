@@ -1,0 +1,154 @@
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: white;
+}
+
+#board {
+    /* Tile size: shrinks on short screens so the whole board fits. */
+    --tile: clamp(28px, calc((100vh - 420px) / 10), 48px);
+
+    display: grid;
+    grid-template-columns: repeat(5, var(--tile));
+    grid-template-rows: repeat(10, var(--tile));
+    justify-content: center;
+    margin: 20px;
+}
+
+.tile {
+    box-sizing: border-box;
+    border: 1px solid black;
+    background: white;
+    font-size: calc(var(--tile) * 0.55);
+    width: var(--tile);
+    height: var(--tile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+/* The top 5 rows (5 columns x 5 rows = 25 tiles) are where plants can be placed. */
+
+.tile:nth-child(-n+25) {
+    background: #e8f5e9;
+}
+
+button {
+    font-size: 18px;
+    margin: 8px;
+    padding: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px solid #1976d2;
+}
+
+.plant-card {
+    display: inline-block;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+    background: white;
+}
+
+.plant-card.selected {
+    background: lightgreen;
+}
+
+.plant-card:disabled {
+    opacity: 0.4;
+}
+
+#plantTray button {
+    font-size: 23px;
+    min-width: 75px;
+    user-select: none;
+}
+
+#plantTray button.selected {
+    background: lightgreen;
+}
+
+#popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#popupContent {
+    background: white;
+    border: 2px solid black;
+    padding: 25px;
+    width: 90%;
+    max-width: 260px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   ADDITIONS (modes, symbols and extras)
+   Everything above is the original style.
+   ===================================== */
+
+.tile {
+    position: relative;
+}
+
+/* Highlights the tiles where the selected unit can be placed. */
+
+.tile.can-place {
+    box-shadow: inset 0 0 0 3px #1976d2;
+}
+
+/* The plant picked first for a fusion. */
+
+.tile.picked {
+    box-shadow: inset 0 0 0 3px #ef6c00;
+}
+
+/* HP number in the corner of a tile. */
+
+.tile[data-hp]::after {
+    content: attr(data-hp);
+    position: absolute;
+    right: 3px;
+    bottom: 1px;
+    font-size: 11px;
+    line-height: 1;
+    color: #555;
+    pointer-events: none;
+}
+
+.tile[data-side="z"]::after {
+    color: #c62828;
+}
+
+/* The zombie tray looks like the plant tray. */
+
+#zombieTray button {
+    font-size: 23px;
+    min-width: 75px;
+    user-select: none;
+}
+
+#zombieTray button.selected {
+    background: #ffcdd2;
+}
+
+/* Greyed out when you cannot afford the unit. */
+
+#plantTray button.unaffordable,
+#zombieTray button.unaffordable {
+    opacity: 0.45;
+}

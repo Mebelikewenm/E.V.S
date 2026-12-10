@@ -11,11 +11,26 @@
 
 <h1>Emoji vs Symbols</h1>
 
-<!-- Stage selection -->
+<!-- Mode selection -->
 
-<div id="stageScreen">
+<div id="modeScreen">
+    <h2>Choose a Mode</h2>
+
+    <div id="modeList">
+        <button id="computerModeButton" type="button">vs Computer</button>
+        <button id="pvpModeButton" type="button">PvP (control both sides)</button>
+    </div>
+
+    <p>vs Computer: survive the zombie symbols.</p>
+    <p>PvP: place emoji plants at the top and symbol zombies at the bottom.</p>
+</div>
+
+<!-- Stage selection (vs Computer) -->
+
+<div id="stageScreen" hidden>
     <h2>Choose a Stage</h2>
     <div id="stageList"></div>
+    <button id="stageBackButton" type="button">Back</button>
 </div>
 
 <!-- Plant selection -->
@@ -32,6 +47,20 @@
     <button id="backButton" type="button">Back</button>
 </div>
 
+<!-- Symbol (zombie) selection (PvP) -->
+
+<div id="symbolScreen" hidden>
+    <h2>Choose 4 Zombie Symbols</h2>
+    <p>Choose exactly 4 symbols for the zombie side.</p>
+
+    <p>Selected: <span id="selectedSymbolCount" aria-live="polite">0</span>/4</p>
+
+    <div id="symbolChoices"></div>
+
+    <button id="symbolStartButton" type="button" disabled>Start Match</button>
+    <button id="symbolBackButton" type="button">Back</button>
+</div>
+
 <!-- Game -->
 
 <div id="gameScreen" hidden>
@@ -40,6 +69,7 @@
 
     <p>Time: <span id="timer">150</span> seconds</p>
     <p>Bitcoin: ₿<span id="bitcoin">20</span></p>
+    <p id="zombieMoneyLine" hidden></p>
     <p>Score: <span id="score">0</span></p>
 
     <p id="message" aria-live="polite">Drag a plant onto the board.</p>
@@ -48,8 +78,11 @@
 
     <div id="board"></div>
 
+    <div id="zombieTray" hidden></div>
+
     <p>Plants are at the top. Zombies attack from below!</p>
 
+    <button id="pauseButton" type="button">Pause</button>
     <button id="exitButton" type="button">Back to Stages</button>
 
 </div>
