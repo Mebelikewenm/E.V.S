@@ -40,7 +40,7 @@ class towers {
 
 class Verity extends towers {
     constructor() {
-        super("Smily", "🙂", 1, 20);
+        super("Verity", "🙂", 1, 20);
         this.damage = 1;
     }
 
@@ -297,7 +297,7 @@ class TuskAct4 extends Verity {
 class Grin extends Verity {
     constructor() {
         super();
-        this.name = "Grin";
+        this.name = "lord verity";
         this.emoji = "😁";
         this.hp = 5;
         this.cost = 10;
@@ -311,7 +311,7 @@ class Grin extends Verity {
 class Knight extends Verity {
     constructor() {
         super();
-        this.name = "Knight";
+        this.name = "Knighty";
         this.emoji = "🤺";
         this.hp = 120;
         this.cost = 10;
@@ -352,7 +352,7 @@ class Bank extends Genorator {
 class MegaBomb extends THEBomb {
     constructor() {
         super();
-        this.name = "Mega Bomb";
+        this.name = "NUCELEAR BOMB";
         this.emoji = "☢️";
         this.cost = 10;
         this.damage = 12;
@@ -381,8 +381,8 @@ class MegaBomb extends THEBomb {
 class GiantFoot extends BigFoot {
     constructor() {
         super();
-        this.name = "Giant Foot";
-        this.emoji = "🦶";
+        this.name = "king kong";
+        this.emoji = "🐒";
         this.hp = 40;
         this.cost = 8;
         this.recharge = 3;
@@ -395,7 +395,7 @@ class GiantFoot extends BigFoot {
 class BoneLord extends Sans {
     constructor() {
         super();
-        this.name = "Bone Lord";
+        this.name = "Dust sans";
         this.emoji = "☠️";
         this.hp = 40;
         this.cost = 12;

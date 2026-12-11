@@ -1,8 +1,177 @@
-body {
-    text-align: center;
-    font-family: Arial, sans-serif;
-    background: white;
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap");
+
+/* =====================================
+   Paper style
+   Ruled notebook page, pencil grid, pen and highlighter marks.
+   ===================================== */
+
+:root {
+    --paper: #f5f0e1;
+    --paper-light: #fbf8ee;
+    --ink: #2a2622;
+    --pencil: rgba(60, 52, 44, 0.35);
+    --blue-pen: #2f4c8f;
+    --red-pen: #b43a2e;
+    --hl-green: #cfe5a0;
+    --hl-yellow: #f6e58d;
+    --hl-pink: #f2c2b8;
+
+    --wobble: 255px 14px 225px 14px / 14px 225px 14px 255px;
 }
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 12px 12px 40px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+        /* red margin line */
+        linear-gradient(90deg,
+            transparent 46px,
+            rgba(190, 70, 60, 0.45) 46px,
+            rgba(190, 70, 60, 0.45) 48px,
+            transparent 48px),
+        /* blue ruled lines */
+        repeating-linear-gradient(transparent 0 29px,
+            rgba(70, 110, 170, 0.22) 29px 30px),
+        /* paper grain */
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (max-width: 600px) {
+    body {
+        background-image:
+            repeating-linear-gradient(transparent 0 29px,
+                rgba(70, 110, 170, 0.22) 29px 30px),
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+}
+
+h1,
+h2 {
+    font-family: "Caveat", "Segoe Print", cursive;
+    font-weight: 700;
+    margin: 0.3em 0 0.2em;
+    line-height: 1.05;
+}
+
+h1 {
+    font-size: 3.2rem;
+    transform: rotate(-1.2deg);
+    text-decoration: underline wavy var(--red-pen);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--blue-pen);
+}
+
+p {
+    margin: 0.35em 0;
+}
+
+#message {
+    min-height: 1.4em;
+    color: var(--blue-pen);
+    font-style: italic;
+}
+
+/* =====================================
+   Buttons: cut-out paper with a pen outline
+   ===================================== */
+
+button {
+    font-family: inherit;
+    font-size: 19px;
+    color: var(--ink);
+    margin: 8px;
+    padding: 7px 16px;
+    background: var(--paper-light);
+    border: 2px solid var(--ink);
+    border-radius: var(--wobble);
+    box-shadow: 2px 3px 0 rgba(42, 38, 34, 0.85);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.08s, box-shadow 0.08s, background 0.12s;
+}
+
+button:hover:not(:disabled) {
+    transform: translate(-1px, -1px) rotate(-0.6deg);
+    box-shadow: 3px 4px 0 rgba(42, 38, 34, 0.85);
+}
+
+button:active:not(:disabled) {
+    transform: translate(2px, 3px);
+    box-shadow: 0 0 0 rgba(42, 38, 34, 0.85);
+}
+
+button:focus-visible {
+    outline: 2px dashed var(--blue-pen);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-style: dashed;
+    box-shadow: none;
+}
+
+/* Choice cards (plants and symbols) */
+
+.plant-card {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 7px;
+    line-height: 1.3;
+    background: var(--paper-light);
+}
+
+.plant-card:nth-child(odd) {
+    transform: rotate(-0.8deg);
+}
+
+.plant-card:nth-child(even) {
+    transform: rotate(0.7deg);
+}
+
+.plant-card.selected {
+    background: linear-gradient(transparent 8%, var(--hl-green) 8%, var(--hl-green) 92%, transparent 92%),
+                var(--paper-light);
+}
+
+.plant-card:disabled {
+    opacity: 0.4;
+}
+
+/* Menus */
+
+#modeList,
+#stageList,
+#plantChoices,
+#symbolChoices {
+    margin: 10px 0;
+}
+
+#modeScreen p {
+    color: #5a5148;
+}
+
+/* =====================================
+   Board: a sheet of graph paper
+   ===================================== */
 
 #board {
     /* Tile size: shrinks on short screens so the whole board fits. */
@@ -12,138 +181,106 @@ body {
     grid-template-columns: repeat(5, var(--tile));
     grid-template-rows: repeat(10, var(--tile));
     justify-content: center;
-    margin: 20px;
-}
-
-.tile {
-    box-sizing: border-box;
-    border: 1px solid black;
-    background: white;
-    font-size: calc(var(--tile) * 0.55);
-    width: var(--tile);
-    height: var(--tile);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-}
-
-/* The top 5 rows (5 columns x 5 rows = 25 tiles) are where plants can be placed. */
-
-.tile:nth-child(-n+25) {
-    background: #e8f5e9;
-}
-
-button {
-    font-size: 18px;
-    margin: 8px;
+    width: fit-content;
+    margin: 20px auto;
     padding: 8px;
-    cursor: pointer;
-    touch-action: manipulation;
+    background: var(--paper-light);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 5px 0 rgba(42, 38, 34, 0.25);
+    transform: rotate(0.4deg);
 }
-
-button:focus-visible {
-    outline: 3px solid #1976d2;
-}
-
-.plant-card {
-    display: inline-block;
-    border: 1px solid black;
-    padding: 10px;
-    margin: 5px;
-    cursor: pointer;
-    background: white;
-}
-
-.plant-card.selected {
-    background: lightgreen;
-}
-
-.plant-card:disabled {
-    opacity: 0.4;
-}
-
-#plantTray button {
-    font-size: 23px;
-    min-width: 75px;
-    user-select: none;
-}
-
-#plantTray button.selected {
-    background: lightgreen;
-}
-
-#popup {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
-}
-
-#popupContent {
-    background: white;
-    border: 2px solid black;
-    padding: 25px;
-    width: 90%;
-    max-width: 260px;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-
-/* =====================================
-   ADDITIONS (modes, symbols and extras)
-   Everything above is the original style.
-   ===================================== */
 
 .tile {
     position: relative;
+    box-sizing: border-box;
+    width: var(--tile);
+    height: var(--tile);
+    border: 1px solid var(--pencil);
+    background: transparent;
+    font-size: calc(var(--tile) * 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+/* The top 5 rows (5 columns x 5 rows = 25 tiles) are where plants can be placed.
+   Drawn as a green highlighter patch. */
+
+.tile:nth-child(-n+25) {
+    background: rgba(150, 200, 110, 0.28);
+}
+
+/* A heavier pen line where the plant area ends. */
+
+.tile:nth-child(n+21):nth-child(-n+25) {
+    border-bottom: 2px solid var(--ink);
 }
 
 /* Highlights the tiles where the selected unit can be placed. */
 
 .tile.can-place {
-    box-shadow: inset 0 0 0 3px #1976d2;
+    outline: 2px dashed var(--blue-pen);
+    outline-offset: -4px;
+    cursor: pointer;
 }
 
 /* The plant picked first for a fusion. */
 
 .tile.picked {
-    box-shadow: inset 0 0 0 3px #ef6c00;
+    background: var(--hl-yellow);
+    outline: 2px solid var(--red-pen);
+    outline-offset: -3px;
 }
 
-/* HP number in the corner of a tile. */
+/* HP number in the corner of a tile, like a pencil note. */
 
 .tile[data-hp]::after {
     content: attr(data-hp);
     position: absolute;
     right: 3px;
     bottom: 1px;
-    font-size: 11px;
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: 13px;
     line-height: 1;
-    color: #555;
+    color: var(--blue-pen);
     pointer-events: none;
 }
 
 .tile[data-side="z"]::after {
-    color: #c62828;
+    color: var(--red-pen);
 }
 
-/* The zombie tray looks like the plant tray. */
+/* =====================================
+   Trays
+   ===================================== */
 
+#plantTray,
+#zombieTray {
+    margin: 6px 0;
+}
+
+#plantTray button,
 #zombieTray button {
     font-size: 23px;
     min-width: 75px;
     user-select: none;
+    line-height: 1.2;
+}
+
+#plantTray button small {
+    font-size: 15px;
+}
+
+#plantTray button.selected {
+    background: linear-gradient(transparent 8%, var(--hl-green) 8%, var(--hl-green) 92%, transparent 92%),
+                var(--paper-light);
 }
 
 #zombieTray button.selected {
-    background: #ffcdd2;
+    background: linear-gradient(transparent 8%, var(--hl-pink) 8%, var(--hl-pink) 92%, transparent 92%),
+                var(--paper-light);
 }
 
 /* Greyed out when you cannot afford the unit. */
@@ -151,4 +288,58 @@ button:focus-visible {
 #plantTray button.unaffordable,
 #zombieTray button.unaffordable {
     opacity: 0.45;
+}
+
+#zombieMoneyLine {
+    color: var(--red-pen);
+}
+
+/* =====================================
+   Win / lose popup: a note taped to the page
+   ===================================== */
+
+#popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 32, 24, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#popupContent {
+    position: relative;
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 300px;
+    padding: 30px 24px 20px;
+    background: var(--paper-light);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.35);
+    transform: rotate(-1.5deg);
+}
+
+/* Piece of tape. */
+
+#popupContent::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 90px;
+    height: 26px;
+    margin-left: -45px;
+    background: rgba(240, 220, 150, 0.8);
+    border-left: 2px dotted rgba(0, 0, 0, 0.15);
+    border-right: 2px dotted rgba(0, 0, 0, 0.15);
+    transform: rotate(2deg);
+}
+
+#popupTitle {
+    margin-top: 0;
+}
+
+[hidden] {
+    display: none !important;
 }
